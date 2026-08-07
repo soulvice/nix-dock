@@ -14,7 +14,7 @@
     ../modules/nixos/docker
     ../secrets/secrets.nix
     inputs.disko.nixosModules.default
-    ../disks/dock03.nix
+    ../disks/dock07.nix
   ];
 
   # ========================================

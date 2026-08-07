@@ -3,6 +3,7 @@
   lib,
   pkgs,
   modulesPath,
+  inputs,
   ...
 }:
 
@@ -13,6 +14,8 @@
 
     ../modules/nixos/base
     ../modules/nixos/docker
+    inputs.disko.nixosModules.default
+    ../disks/dock04.nix
 
   ];
 
@@ -30,36 +33,6 @@
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ ];
   boot.extraModulePackages = [ ];
-
-  fileSystems."/" = {
-    device = "/dev/disk/by-uuid/cd5a3282-dcbf-4ed9-ba17-60fa2f93c5bc";
-    fsType = "btrfs";
-    options = [ "subvol=@root" ];
-  };
-
-  fileSystems."/home" = {
-    device = "/dev/disk/by-uuid/cd5a3282-dcbf-4ed9-ba17-60fa2f93c5bc";
-    fsType = "btrfs";
-    options = [ "subvol=@home" ];
-  };
-
-  fileSystems."/nix" = {
-    device = "/dev/disk/by-uuid/cd5a3282-dcbf-4ed9-ba17-60fa2f93c5bc";
-    fsType = "btrfs";
-    options = [ "subvol=@nix" ];
-  };
-
-  fileSystems."/var/lib/docker" = {
-    device = "/dev/disk/by-uuid/cd5a3282-dcbf-4ed9-ba17-60fa2f93c5bc";
-    fsType = "btrfs";
-    options = [ "subvol=@docker" ];
-  };
-
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/534a6dab-77da-499d-9622-d728dc198100";
-    fsType = "ext4";
-  };
-
   swapDevices = [ ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
@@ -67,11 +40,6 @@
   # ========================================
   # HOST-SPECIFIC CONFIGURATION
   # ========================================
-  # Bootloader for BIOS
-  boot.loader.grub = {
-    enable = true;
-    device = "/dev/sda";
-  };
 
   # ========================================
   # MODULE CONFIGURATION
