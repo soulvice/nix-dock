@@ -15,7 +15,7 @@
     ../modules/nixos/base
     ../modules/nixos/docker
     inputs.disko.nixosModules.default
-    ../disks/dock04.nix
+    ../disks/dock06.nix
 
   ];
 
