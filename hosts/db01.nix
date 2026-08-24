@@ -81,6 +81,34 @@
     };
   };
 
+  #modules.mysqlProvision = {
+  #  enable = true;
+  #  
+  #  # -- Databases
+  #  databases = {
+  #    homeassistant = { characterSet = "utf8mb4"; collation = "utf8mb4_bin"; };
+  #    analytics = { characterSet = "utf8mb4"; collation = "utf8mb4_bin"; };
+  #  };
+#
+  #  # -- Users
+  #  users = {
+  #    hass = {
+  #      passwordFile = config.age.secrets.appuser-db.path;
+  #      host         = "%";          # optional, default "%"
+  #      grants = {
+  #        "homeassistant.*" = "ALL PRIVILEGES";
+  #      };
+  #    };
+  #    readonly = {
+  #      passwordFile = config.age.secrets.readonly-db.path;
+  #      grants = {
+  #        "homeassistant.*" = "SELECT";
+  #        "analytics.*" = "SELECT";
+  #      };
+  #    };
+  #  };
+  #};
+
   # Hostname (unique per host)
   networking.hostName = "db01";
 
