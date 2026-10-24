@@ -36,6 +36,14 @@ let
       service = "storage";
     };
 
+  dbNode =
+    hostname: addr: username:
+    (cConfig hostname addr username)
+    // {
+      mode = "database";
+      service = "database";
+    };
+
   # Docker Hosts
   dockerHosts = [
     # Core Docker Swarm Nodes
@@ -59,8 +67,12 @@ let
     (sNode "storage01" "10.0.1.10" "hoarder") # Docker Compose Storage
     (sNode "storage02" "10.0.1.11" "hoarder") # Media Storage
   ];
+  
+  dbHosts = [
+    (dbNode "db01" "10.0.1.20" "dbadmin") # MySQL Database Server
+  ];
 
-  allHosts = dockerHosts ++ storageHosts;
+  allHosts = dockerHosts ++ storageHosts ++ dbHosts;
 
 in
 {
