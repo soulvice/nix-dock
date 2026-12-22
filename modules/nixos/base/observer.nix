@@ -74,7 +74,7 @@ in
         endpoint {
           url        = "${cfg.lokiUrl}"
           batch_wait = "5s"
-          batch_size = 1048576
+          batch_size = "1MiB"
         }
         external_labels = {
           host = "${hostname}",
