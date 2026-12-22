@@ -50,19 +50,11 @@
   # Enabled GithubRunner
   modules.runner.enable = true;
 
-  modules.metrics = {
-    prometheus = {
-      enable = true;
-      port = 9100;
-    };
-    promtail = {
-      enable = true;
-      url = "https://loki.svc.w0lf.io/loki/api/v1/push";
-    };
-    cadvisor = {
-      enable = true;
-      port = 9101;
-    };
+  modules.observer = {
+    enable = true;
+    lokiUrl = "https://loki.svc.w0lf.io/loki/api/v1/push";
+    metricsUrl = "https://prometheus.svc.w0lf.io/api/v1/push";
+    cadvisor.enable = true;
   };
 
   modules.docker = {

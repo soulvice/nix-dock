@@ -46,45 +46,39 @@
   modules.secrets.preservation.enable = false;
   modules.secrets.storage.enable = true;
 
-  modules.metrics = {
-    prometheus = {
-      enable = true;
-      port = 9100;
-    };
-
-    promtail = {
-      enable = true;
-      url = "https://loki.svc.w0lf.io/loki/api/v1/push";
-    };
+  modules.observer = {
+    enable = true;
+    lokiUrl = "https://loki.svc.w0lf.io/loki/api/v1/push";
+    metricsUrl = "https://prometheus.svc.w0lf.io/api/v1/push";
   };
 
   # Database Configuration
   modules.mysqlPerformance = {
     enable = true;
-    memoryGiB = 10;            # Physical RAM of this host
-    dataDir = "/data/mysql";   # Should be on fast local NVMe
+    memoryGiB = 10; # Physical RAM of this host
+    dataDir = "/data/mysql"; # Should be on fast local NVMe
     galera = {
       enable = false;
-    #  nodeName   = "db01";
-    #  nodeAddress = "10.0.10.11";
-    #  clusterName = "wolf_galera";
-    #  clusterNodes = [
-    #    "gcomm://10.0.10.11"
-    #    "gcomm://10.0.10.12"
-    #    "gcomm://10.0.10.13"
-    #  ];
+      #  nodeName   = "db01";
+      #  nodeAddress = "10.0.10.11";
+      #  clusterName = "wolf_galera";
+      #  clusterNodes = [
+      #    "gcomm://10.0.10.11"
+      #    "gcomm://10.0.10.12"
+      #    "gcomm://10.0.10.13"
+      #  ];
     };
   };
 
   #modules.mysqlProvision = {
   #  enable = true;
-  #  
+  #
   #  # -- Databases
   #  databases = {
   #    homeassistant = { characterSet = "utf8mb4"; collation = "utf8mb4_bin"; };
   #    analytics = { characterSet = "utf8mb4"; collation = "utf8mb4_bin"; };
   #  };
-#
+  #
   #  # -- Users
   #  users = {
   #    hass = {

@@ -3,8 +3,7 @@
   imports = [
     ./nfs.nix
     ./packages.nix
-    ./metrics.nix
-    ./promtail.nix
+    ./observer.nix
     ./users.nix
     ./snapraid.nix
   ];

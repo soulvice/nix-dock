@@ -37,13 +37,13 @@
   #  fsType = "btrfs";
   #  options = [ "subvol=@root" ];
   #};
-#
+  #
   #fileSystems."/home" = {
   #  device = "/dev/disk/by-uuid/6afb697a-6bac-4f7e-996d-de05c41c6871";
   #  fsType = "btrfs";
   #  options = [ "subvol=@home" ];
   #};
-#
+  #
   #fileSystems."/nix" = {
   #  device = "/dev/disk/by-uuid/6afb697a-6bac-4f7e-996d-de05c41c6871";
   #  fsType = "btrfs";
@@ -82,16 +82,10 @@
   modules.secrets.preservation.enable = false;
   modules.secrets.storage.enable = true;
 
-  modules.metrics = {
-    prometheus = {
-      enable = true;
-      port = 9100;
-    };
-
-    promtail = {
-      enable = true;
-      url = "https://loki.svc.w0lf.io/loki/api/v1/push";
-    };
+  modules.observer = {
+    enable = true;
+    lokiUrl = "https://loki.svc.w0lf.io/loki/api/v1/push";
+    metricsUrl = "https://prometheus.svc.w0lf.io/api/v1/push";
   };
 
   # Hostname (unique per host)

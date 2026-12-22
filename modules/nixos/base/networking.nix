@@ -32,14 +32,17 @@
     #resolveconf.useLocalresolver = lib.mkIf (hostname == "dock01") true;
   };
 
-  #services.resolved.enable = if hostname == "dock01" then false else true;
   services.resolved = lib.mkIf (hostname != "dock01") {
-    dnssec = lib.mkIf (hostname != "dock01") "false";
-    extraConfig = ''
-      DNS=10.0.0.1
-      FallbackDNS=1.1.1.1 1.0.0.1
-      DNSStubListener=yes
-    '';
+    enable = true;
+    settings.Resolve = {
+      # DNS defaults to networking.nameservers = ["10.0.0.1"] — no need to repeat
+      FallbackDNS = [
+        "1.1.1.1"
+        "1.0.0.1"
+      ];
+      DNSSEC = false;
+      DNSStubListener = "yes";
+    };
   };
   services.avahi = {
     enable = false;

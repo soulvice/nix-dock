@@ -5,35 +5,46 @@
   modulesPath,
   inputs,
   ...
-}: let 
+}:
+let
 
   xfsDisk = id: {
     device = "/dev/disk/by-id/${id}";
     fsType = "xfs";
-    options = [ "rw" "noatime" "nouuid" "attr2" "inode64" "logbufs=8" "logbsize=32k" "noquota" ];
+    options = [
+      "rw"
+      "noatime"
+      "nouuid"
+      "attr2"
+      "inode64"
+      "logbufs=8"
+      "logbsize=32k"
+      "noquota"
+    ];
   };
 
   diskIds = [
-  "scsi-0QEMU_QEMU_HARDDISK_ZGY2HRP4-part1"   # disk1  4TB
-  "scsi-0QEMU_QEMU_HARDDISK_ZGY2P1HF-part1"   # disk2  4TB
-  "scsi-0QEMU_QEMU_HARDDISK_ZDH3RE3G-part1"   # disk3  4TB
-  "scsi-0QEMU_QEMU_HARDDISK_ZGY2P3CH-part1"   # disk4  4TB
-  "scsi-0QEMU_QEMU_HARDDISK_ZDH3QWHT-part1"   # disk5  4TB
-  "scsi-0QEMU_QEMU_HARDDISK_Z840L0LM-part1"   # disk6  8TB
-  "scsi-0QEMU_QEMU_HARDDISK_ZCT2X26Y-part1"   # disk7  6TB
-  "scsi-0QEMU_QEMU_HARDDISK_ZCT3122M-part1"   # disk8  6TB
-  "scsi-0QEMU_QEMU_HARDDISK_VRHBVKGK-part1"   # disk9  8TB
-  "scsi-0QEMU_QEMU_HARDDISK_VRHBVZZK-part1"   # disk10 8TB
-];
+    "scsi-0QEMU_QEMU_HARDDISK_ZGY2HRP4-part1" # disk1  4TB
+    "scsi-0QEMU_QEMU_HARDDISK_ZGY2P1HF-part1" # disk2  4TB
+    "scsi-0QEMU_QEMU_HARDDISK_ZDH3RE3G-part1" # disk3  4TB
+    "scsi-0QEMU_QEMU_HARDDISK_ZGY2P3CH-part1" # disk4  4TB
+    "scsi-0QEMU_QEMU_HARDDISK_ZDH3QWHT-part1" # disk5  4TB
+    "scsi-0QEMU_QEMU_HARDDISK_Z840L0LM-part1" # disk6  8TB
+    "scsi-0QEMU_QEMU_HARDDISK_ZCT2X26Y-part1" # disk7  6TB
+    "scsi-0QEMU_QEMU_HARDDISK_ZCT3122M-part1" # disk8  6TB
+    "scsi-0QEMU_QEMU_HARDDISK_VRHBVKGK-part1" # disk9  8TB
+    "scsi-0QEMU_QEMU_HARDDISK_VRHBVZZK-part1" # disk10 8TB
+  ];
 
   diskMounts = lib.imap1 (n: id: {
-    name  = "/mnt/disk${toString n}";
+    name = "/mnt/disk${toString n}";
     value = xfsDisk id;
   }) diskIds;
 
   diskPaths = map (d: d.name) diskMounts;
 
-in {
+in
+{
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix")
     ../modules/nixos/base
@@ -70,8 +81,8 @@ in {
 
   fileSystems = lib.listToAttrs diskMounts // {
     "/data-pool" = {
-      device  = lib.concatStringsSep ":" diskPaths;
-      fsType  = "fuse.mergerfs";
+      device = lib.concatStringsSep ":" diskPaths;
+      fsType = "fuse.mergerfs";
       options = [
         "defaults"
         "allow_other"
@@ -87,7 +98,6 @@ in {
     };
   };
 
-
   swapDevices = [ ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
@@ -98,16 +108,10 @@ in {
   modules.secrets.preservation.enable = false;
   modules.secrets.storage.enable = true;
 
-  modules.metrics = {
-    prometheus = {
-      enable = true;
-      port = 9100;
-    };
-
-    promtail = {
-      enable = true;
-      url = "https://loki.svc.w0lf.io/loki/api/v1/push";
-    };
+  modules.observer = {
+    enable = true;
+    lokiUrl = "https://loki.svc.w0lf.io/loki/api/v1/push";
+    metricsUrl = "https://prometheus.svc.w0lf.io/api/v1/push";
   };
 
   # Hostname (unique per host)

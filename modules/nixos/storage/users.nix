@@ -11,8 +11,8 @@
     ];
     hashedPassword = "!";
     createHome = true;
-    #openssh.authorizedKeys.keyFiles = [
-    #  "${config.age.secrets.ssh-key-storage.path}"
-    #];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGkdrjnOfJgtdCbs6Ai4j0jghU4I9VhULKWS9ONOPmvw dadmin@nixbook"
+    ];
   };
 }

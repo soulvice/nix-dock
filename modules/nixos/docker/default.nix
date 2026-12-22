@@ -3,8 +3,7 @@
   imports = [
     ./docker.nix
     ./nfs.nix
-    ./metrics.nix
-    ./promtail.nix
+    ./observer.nix
     ./users.nix
     ./networking.nix
     ./swarm-manager.nix
