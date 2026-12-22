@@ -136,27 +136,35 @@ in
       age.secrets = {
         "github-runner" = {
           file = "${mysecrets}/github-runner.age";
-        } // gh-runner;
+        }
+        // gh-runner;
       };
     })
 
     (mkIf cfg.storage.enable {
       age.secrets = {
-        # ---------------------------------------------
-        # user can read this file.
-        # ---------------------------------------------
-
         "ssh-key-storage" = {
           file = "${mysecrets}/ssh-key-storage.age";
         }
         // user_readable;
 
+        # ADD: private key for storage→storage SSH (used by modules/nixos/server/storage/ssh.nix)
+        "ssh-identity-key-storage" = {
+          file = "${mysecrets}/ssh-identity-key-storage.age";
+        }
+        // user_readable;
       };
 
-      # place secrets in /etc/
       environment.etc = {
         "/ragenix/ssh-key-storage" = {
           source = config.age.secrets."ssh-key-storage".path;
+          mode = "0600";
+          user = username;
+        };
+
+        # ADD: deploy private key to /etc/ragenix/ssh-identity-key-storage
+        "/ragenix/ssh-identity-key-storage" = {
+          source = config.age.secrets."ssh-identity-key-storage".path;
           mode = "0600";
           user = username;
         };

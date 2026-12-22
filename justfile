@@ -39,3 +39,8 @@ d-stats:
 [group('docker')]
 d-cd:
     cd /docker
+
+[linux]
+[group('nix')]
+up:
+    nix flake update --commit-lock-file

@@ -12,7 +12,7 @@ let
   pre-commit = inputs.pre-commit-hooks.lib.${system}.run {
     src = ../.;
     hooks = {
-      nixfmt-rfc-style.enable = true;
+      nixfmt.enable = true;
       prettier.enable = true;
       ruff.enable = true;
     };
@@ -25,8 +25,8 @@ in
     inherit (pre-commit) shellHook;
     packages = with legacy; [
       bashInteractive
-      nixfmt-rfc-style
-      nodePackages.prettier
+      nixfmt
+      prettier
       ruff
     ];
     buildInputs = pre-commit.enabledPackages;
