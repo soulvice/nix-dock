@@ -46,15 +46,17 @@
   };
   services.avahi = {
     enable = false;
-    reflector = true;
     openFirewall = true;
-    interfaces = [
-      "ens18"
-    ]
-    ++ lib.optionals (lib.hasPrefix "dock" config.networking.hostName) [
-      "ens19"
-      "docker0"
-    ];
+    settings = {
+      reflector.enable-reflector = true;
+      server.allow-interfaces = [
+        "ens18"
+      ]
+      ++ lib.optionals (lib.hasPrefix "dock" config.networking.hostName) [
+        "ens19"
+        "docker0"
+      ];
+    };
   };
 
 }

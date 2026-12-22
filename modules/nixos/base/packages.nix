@@ -2,10 +2,6 @@
 {
   environment.systemPackages = with pkgs; [
 
-    # Metrics
-    prometheus
-    promtail
-
     # Disk
     parted
     nfs-utils
