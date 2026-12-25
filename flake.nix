@@ -29,7 +29,7 @@
 
     # PRIVATE ====================
     mysecrets = {
-      url = "git+ssh://git@github.com/soulvice/nixdock-secrets.git?shallow=1&ref=main";
+      url = "git+ssh://git@github.com/soulvice/nix-secrets.git?shallow=1&ref=main";
       flake = false;
     };
   };

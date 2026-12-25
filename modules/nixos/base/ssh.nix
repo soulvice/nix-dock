@@ -58,7 +58,7 @@
         HostName ${host.addr}
         Port 22
         User whale
-        IdentityFile /etc/ragenix/ssh-identity-key-docker
+        IdentityFile ${config.age.secrets.ssh-key-docker.path}
         StrictHostKeyChecking accept-new
     '') system-hosts;
   };
