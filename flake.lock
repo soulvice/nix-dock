@@ -142,19 +142,19 @@
     "mysecrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1787545234,
-        "narHash": "sha256-Sv/LsofXtPhANJNcOdQNRIcQBexldjtEAPAXRpid4Ac=",
+        "lastModified": 1792665912,
+        "narHash": "sha256-LJ2MGB0qKERYCl+LZMjw81YgBUUU+nMi84pINytQX5U=",
         "ref": "main",
-        "rev": "3851d7bcc4ac48fa7b0d0c7ecade622d9a7089d2",
+        "rev": "cbe92b170b70503d8c56f6089f24518e2772400f",
         "shallow": true,
         "type": "git",
-        "url": "ssh://git@github.com/soulvice/nixdock-secrets.git"
+        "url": "ssh://git@github.com/soulvice/nix-secrets.git"
       },
       "original": {
         "ref": "main",
         "shallow": true,
         "type": "git",
-        "url": "ssh://git@github.com/soulvice/nixdock-secrets.git"
+        "url": "ssh://git@github.com/soulvice/nix-secrets.git"
       }
     },
     "nixpkgs": {
