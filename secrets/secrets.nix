@@ -72,7 +72,7 @@ in
         // user_readable;
 
         "tailscale-auth-key" = {
-          file = "${mysecrets}/tailscale_auth_key.age";
+          file = "${mysecrets}/tailscale-auth-key-server.age";
         }
         // high_security;
       };
